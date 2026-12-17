@@ -1,0 +1,6 @@
+{
+  "appId": "com.escosport.store",
+  "appName": "ESCO SPORT",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
