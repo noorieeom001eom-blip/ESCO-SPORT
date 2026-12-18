@@ -80,7 +80,24 @@ window.updateOrderStatus=async(id,status)=>{
 // Supabase connection: publishable key is designed for browser use; database access is protected by RLS.
 const SUPABASE_URL = 'https://xpfoaviandottrapoysx.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_YU4jl14mHmvoTVKTQBZivg__0G-WM9F';
-const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);async function handlePasswordRecovery(){
+  const {data,error}=await db.auth.getSession();
+  if(error || !data.session)return;
+
+  const newPassword=prompt('أدخل كلمة المرور الجديدة:');
+  if(!newPassword)return;
+
+  const {error:updateError}=await db.auth.updateUser({
+    password:newPassword
+  });
+
+  if(updateError){
+    alert('Password update failed: '+updateError.message);
+  }else{
+    alert('Password updated successfully.');
+    await db.auth.signOut();
+  }
+}
 let currentAdmin = null;
 
 function adminMsg(s){ document.getElementById('adminMessage').textContent=s; }
