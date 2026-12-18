@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d35"><title>ESCO SPORT | اسكو سبورت</title>
+<style>
+:root{--navy:#101d35;--red:#e63d45;--gold:#f4bd35;--ink:#172033;--muted:#697386;--bg:#f4f6fa;--white:#fff;--green:#168b54}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Tahoma,sans-serif;color:var(--ink)}button{font:inherit;cursor:pointer;border:0}.top{background:var(--navy);color:white;padding:15px 18px;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #101d3525}.bar{max-width:1050px;margin:auto;display:flex;align-items:center;gap:12px}.logo{font-weight:900;font-size:23px;letter-spacing:1px;flex:1}.logo span{color:var(--red)}.logo small{display:block;font-size:10px;letter-spacing:3px;color:#d4d9e3;margin-top:2px}.pill{background:#263650;color:white;border:1px solid #53617a;border-radius:20px;padding:8px 12px}.cart{background:var(--red);color:#fff;border-radius:22px;padding:9px 14px;font-weight:bold}.wrap{max-width:1050px;margin:auto;padding:18px}.hero{background:linear-gradient(110deg,#101d35 5%,#20395e 60%,#a52d39);border-radius:20px;color:white;padding:28px 24px;min-height:190px;display:flex;align-items:center;overflow:hidden;position:relative}.hero:after{content:'⚽';font-size:130px;position:absolute;left:25px;opacity:.18;transform:rotate(-18deg)}.hero h1{font-size:30px;margin:0 0 9px}.hero p{margin:0 0 18px;color:#e4e9f1}.cta{background:var(--gold);color:#18243b;padding:11px 18px;border-radius:10px;font-weight:800}.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 13px}.section-head h2{font-size:20px;margin:0}.hint{color:var(--muted);font-size:12px}.categories{display:flex;gap:9px;overflow:auto;padding-bottom:5px}.cat{white-space:nowrap;background:white;border:1px solid #e3e7ee;padding:10px 15px;border-radius:22px;color:#344054}.cat.active{background:var(--navy);color:white}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid #e9edf3;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px #14213b08}.photo{height:145px;display:grid;place-items:center;background:linear-gradient(145deg,#e9eef6,#dce4f0);font-size:65px}.info{padding:12px}.info h3{font-size:15px;margin:0 0 8px}.price{font-weight:800;color:var(--red)}.old{font-size:12px;color:#8b94a4;text-decoration:line-through;margin-inline-start:6px}.add{width:100%;margin-top:10px;padding:9px;border-radius:9px;background:var(--navy);color:white;font-weight:bold}.badge{display:inline-block;background:#fff1d5;color:#805500;font-size:11px;padding:4px 7px;border-radius:6px;margin-bottom:7px}.footer{margin-top:30px;background:var(--navy);color:#dce3ef;text-align:center;padding:23px;border-radius:16px;font-size:13px}.overlay{position:fixed;inset:0;background:#07122588;z-index:10;display:none;align-items:flex-end;justify-content:center}.overlay.show{display:flex}.drawer{background:white;width:min(100%,560px);max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px}.drawer-head{display:flex;justify-content:space-between;align-items:center}.close{background:#eef1f5;border-radius:50%;width:34px;height:34px}.cart-row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #edf0f4}.qty button{background:#edf0f4;border-radius:6px;padding:4px 9px}.checkout{width:100%;background:var(--green);color:white;border-radius:10px;padding:13px;font-weight:bold;margin-top:15px}.empty{text-align:center;color:var(--muted);padding:30px}.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:130px}.hero h1{font-size:25px}.wrap{padding:13px}.logo{font-size:20px}}@media(min-width:761px){.hero{padding-inline:45px}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="top"><div class="bar"><div class="logo">ESCO <span>SPORT</span><small>PLAY • TRAIN • WIN</small></div><button class="pill" id="adminBtn">دخول الإدارة</button><button class="pill" id="lang">English</button><button class="cart" id="openCart">🛒 <span id="cartCount">0</span></button></div></header>
+<main class="wrap"><section class="hero"><div><h1 id="heroTitle">كل احتياجاتك الرياضية في مكان واحد</h1><p id="heroText">ملابس، أحذية ومعدات رياضية — التوصيل داخل أم درمان.</p><button class="cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})" id="shopNow">تسوق الآن</button></div></section>
+<div class="section-head"><h2 id="catTitle">الأقسام</h2><span class="hint" id="deliveryHint">التوصيل: أم درمان فقط حالياً</span></div><div class="categories" id="categories"></div>
+<div class="section-head" id="products"><h2 id="productsTitle">منتجات مميزة</h2><span class="hint" id="demoHint">منتجات وأسعار تجريبية</span></div><div class="grid" id="productGrid"></div>
+<div class="footer" id="footerText">ESCO SPORT — متجر رياضي في السودان<br>الطلبات عبر واتساب • التوصيل داخل أم درمان</div></main>
+<div class="overlay" id="overlay"><section class="drawer"><div class="drawer-head"><h2 id="cartTitle">سلة المشتريات</h2><button class="close" id="closeCart">✕</button></div><div id="cartItems"></div><div id="cartTotal"></div><button class="checkout" id="checkout">إتمام الطلب عبر واتساب</button><p class="notice" id="notice">هذه نسخة تجريبية. الأسعار والمنتجات للعرض فقط. رسوم التوصيل تُحدد حسب المنطقة عند تأكيد الطلب. زر واتساب يفتح الرقم الأول؛ إرسال الطلب تلقائياً إلى الأرقام الثلاثة يحتاج ربط WhatsApp Business Platform.</p></section></div>
+
+<div class="overlay" id="adminOverlay"><section class="drawer">
+ <div class="drawer-head"><h2 id="adminHeading">إدارة ESCO SPORT</h2><button class="close" id="closeAdmin">✕</button></div>
+ <div id="adminLogin">
+  <p class="notice">دخول المديرين فقط. استخدم البريد وكلمة المرور المسجلين في Supabase.</p>
+  <input id="adminEmail" type="email" placeholder="البريد الإلكتروني" autocomplete="username" style="width:100%;padding:13px;margin:8px 0;border:1px solid #ccd3df;border-radius:9px">
+  <input id="adminPassword" type="password" placeholder="كلمة المرور" autocomplete="current-password" style="width:100%;padding:13px;margin:8px 0;border:1px solid #ccd3df;border-radius:9px">
+  <button class="checkout" id="adminLoginBtn">تسجيل الدخول</button>
+ </div>
+ <div id="adminPanel" style="display:none">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+   <button class="cta" id="refreshAdmin">تحديث البيانات</button>
+   <button class="pill" id="logoutAdmin" style="background:#7b2630">تسجيل الخروج</button>
+  </div>
+  <h3>المنتجات</h3>
+  <button class="checkout" id="addProductBtn">إضافة منتج</button>
+  <div id="adminProducts"></div>
+  <h3 style="margin-top:22px">الطلبات</h3>
+  <div id="adminOrders"></div>
+ </div>
+ <p class="notice" id="adminMessage" role="status"></p>
+</section></div>
+
+<script>
+const numbers=['249922895855','249116177660','249929674335'];let lang='ar',cart={};
+const products=[
+{id:1,cat:'clothes',emoji:'👕',name:'قميص رياضي',en:'Sports T-shirt',price:35000,old:42000,offer:true},
+{id:2,cat:'shoes',emoji:'👟',name:'حذاء رياضي',en:'Training Shoes',price:68000},
+{id:3,cat:'balls',emoji:'⚽',name:'كرة قدم',en:'Football',price:28000},
+{id:4,cat:'fitness',emoji:'🏋️',name:'معدات لياقة',en:'Fitness Gear',price:45000},
+{id:5,cat:'clothes',emoji:'🩳',name:'شورت رياضي',en:'Sports Shorts',price:22000},
+{id:6,cat:'accessories',emoji:'🎒',name:'حقيبة رياضية',en:'Sports Bag',price:39000},
+{id:7,cat:'shoes',emoji:'🥾',name:'حذاء تدريب',en:'Training Sneakers',price:59000},
+{id:8,cat:'accessories',emoji:'🧦',name:'جوارب رياضية',en:'Sports Socks',price:8000}
+];
+const cats=[['all','الكل','All'],['clothes','ملابس','Clothing'],['shoes','أحذية','Shoes'],['balls','كرات','Balls'],['fitness','لياقة','Fitness'],['accessories','إكسسوارات','Accessories']];let active='all';
+const t=(ar,en)=>lang==='ar'?ar:en;const money=n=>n.toLocaleString('en-US')+' SDG';
+function renderCats(){document.getElementById('categories').innerHTML=cats.map(c=>`<button class="cat ${active===c[0]?'active':''}" onclick="setCat('${c[0]}')">${t(c[1],c[2])}</button>`).join('')}
+function setCat(c){active=c;renderCats();renderProducts()}
+function renderProducts(){let list=products.filter(p=>active==='all'||p.cat===active);document.getElementById('productGrid').innerHTML=list.map(p=>`<article class="card"><div class="photo">${p.emoji}</div><div class="info">${p.offer?`<span class="badge">${t('عرض خاص','SPECIAL OFFER')}</span>`:''}<h3>${t(p.name,p.en)}</h3><div class="price">${money(p.price)} ${p.old?`<span class="old">${money(p.old)}</span>`:''}</div><button class="add" onclick="add(${p.id})">${t('أضف إلى السلة','Add to cart')}</button></div></article>`).join('')}
+function add(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function updateCart(){let count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').textContent=count;let entries=Object.entries(cart);document.getElementById('cartItems').innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cart-row"><div><b>${t(p.name,p.en)}</b><div class="hint">${money(p.price)}</div></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button> ${q} <button onclick="changeQty(${id},1)">+</button></div></div>`}).join(''):`<div class="empty">${t('السلة فارغة حالياً','Your cart is empty')}</div>`;let total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);document.getElementById('cartTotal').innerHTML=entries.length?`<h3>${t('الإجمالي:','Total:')} ${money(total)}</h3>`:'';document.getElementById('checkout').style.display=entries.length?'block':'none'}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart()}
+function openCart(){document.getElementById('overlay').classList.add('show')}function closeCart(){document.getElementById('overlay').classList.remove('show')}
+document.getElementById('openCart').onclick=openCart;document.getElementById('closeCart').onclick=closeCart;document.getElementById('overlay').onclick=e=>{if(e.target.id==='overlay')closeCart()};
+document.getElementById('checkout').onclick=()=>{let lines=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>x.id==id);return `${t(p.name,p.en)} x${q} — ${money(p.price*q)}`});let total=Object.entries(cart).reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);let msg=`طلب جديد من ESCO SPORT%0A${lines.join('%0A')}%0A${t('الإجمالي','Total')}: ${money(total)}%0A${t('منطقة التوصيل: أم درمان','Delivery area: Omdurman')}%0A${t('الاسم والعنوان:','Name and address:')}`;window.open(`https://wa.me/${numbers[0]}?text=${encodeURIComponent(decodeURIComponent(msg))}`,'_blank')};
+document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.getElementById('lang').textContent=lang==='ar'?'English':'العربية';document.getElementById('heroTitle').textContent=t('كل احتياجاتك الرياضية في مكان واحد','Your sports essentials in one place');document.getElementById('heroText').textContent=t('ملابس، أحذية ومعدات رياضية — التوصيل داخل أم درمان.','Sportswear, shoes and gear — delivery in Omdurman.');document.getElementById('shopNow').textContent=t('تسوق الآن','Shop now');document.getElementById('catTitle').textContent=t('الأقسام','Categories');document.getElementById('deliveryHint').textContent=t('التوصيل: أم درمان فقط حالياً','Delivery: Omdurman only for now');document.getElementById('productsTitle').textContent=t('منتجات مميزة','Featured products');document.getElementById('demoHint').textContent=t('منتجات وأسعار تجريبية','Demo products and prices');document.getElementById('cartTitle').textContent=t('سلة المشتريات','Shopping cart');document.getElementById('checkout').textContent=t('إتمام الطلب عبر واتساب','Order via WhatsApp');document.getElementById('notice').textContent=t('هذه نسخة تجريبية. الأسعار والمنتجات للعرض فقط. رسوم التوصيل تُحدد حسب المنطقة عند تأكيد الطلب. زر واتساب يفتح الرقم الأول؛ إرسال الطلب تلقائياً إلى الأرقام الثلاثة يحتاج ربط WhatsApp Business Platform.','Demo version: products and prices are placeholders. Delivery fees depend on the area. WhatsApp opens the first number; automatic delivery to all three numbers requires WhatsApp Business Platform integration.');document.getElementById('footerText').innerHTML=t('ESCO SPORT — متجر رياضي في السودان<br>الطلبات عبر واتساب • التوصيل داخل أم درمان','ESCO SPORT — Sports store in Sudan<br>Orders via WhatsApp • Delivery in Omdurman');renderCats();renderProducts();updateCart()};
+renderCats();renderProducts();updateCart();
+
+// Supabase connection: publishable key is designed for browser use; database access is protected by RLS.
+const SUPABASE_URL = 'https://xpfoaviandottrapoysx.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_YU4jl14mHmvoTVKTQBZivg__0G-WM9F';
+const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let currentAdmin = null;
+
+function adminMsg(s){ document.getElementById('adminMessage').textContent=s; }
+function openAdmin(){ document.getElementById('adminOverlay').classList.add('show'); }
+function closeAdmin(){ document.getElementById('adminOverlay').classList.remove('show'); }
+document.getElementById('adminBtn').onclick=openAdmin;
+document.getElementById('closeAdmin').onclick=closeAdmin;
+document.getElementById('adminOverlay').onclick=e=>{if(e.target.id==='adminOverlay')closeAdmin();};
+
+async function loadStoreProducts(){
+ if(!db) return;
+ const {data,error}=await db.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});
+ if(error){ console.warn('Supabase products:',error.message); return; }
+ if(data && data.length){
+  products.splice(0,products.length,...data.map(p=>({
+   id:p.id, cat:p.category||'accessories', emoji:'🛍️',
+   name:p.name_ar, en:p.name_en||p.name_ar, price:p.price_sdg,
+   old:p.old_price_sdg||null, offer:!!p.old_price_sdg
+  })));
+  renderProducts();
+ }
+}
+async function adminLogin(){
+ if(!db){adminMsg('تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت.');return;}
+ const email=document.getElementById('adminEmail').value.trim();
+ const password=document.getElementById('adminPassword').value;
+ if(!email||!password){adminMsg('أدخل البريد وكلمة المرور.');return;}
+ adminMsg('جارٍ تسجيل الدخول...');
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){adminMsg('تعذر تسجيل الدخول: '+error.message);return;}
+ const {data:profile,error:profileError}=await db.from('profiles').select('role,full_name').eq('id',data.user.id).single();
+ if(profileError||profile?.role!=='admin'){
+  await db.auth.signOut();
+  adminMsg('هذا الحساب ليس لديه صلاحية مدير.');
+  return;
+ }
+ currentAdmin=data.user;
+ document.getElementById('adminLogin').style.display='none';
+ document.getElementById('adminPanel').style.display='block';
+ adminMsg('مرحباً بك في لوحة الإدارة.');
+ await refreshAdmin();
+}
+document.getElementById('adminLoginBtn').onclick=adminLogin;
+document.getElementById('logoutAdmin').onclick=async()=>{
+ await db.auth.signOut(); currentAdmin=null;
+ document.getElementById('adminPanel').style.display='none';
+ document.getElementById('adminLogin').style.display='block';
+ adminMsg('تم تسجيل الخروج.');
+};
+document.getElementById('refreshAdmin').onclick=refreshAdmin;
+
+async function refreshAdmin(){
+ if(!currentAdmin)return;
+ const [{data:ps,error:pe},{data:os,error:oe}]=await Promise.all([
+  db.from('products').select('*').order('created_at',{ascending:false}),
+  db.from('orders').select('*').order('created_at',{ascending:false}).limit(50)
+ ]);
+ if(pe) adminMsg('خطأ تحميل المنتجات: '+pe.message);
+ if(oe) adminMsg('خطأ تحميل الطلبات: '+oe.message);
+ document.getElementById('adminProducts').innerHTML=(ps||[]).map(p=>
+  `<div class="cart-row"><div><b>${escapeHtml(p.name_ar)}</b><div class="hint">${Number(p.price_sdg).toLocaleString('en-US')} SDG · المخزون ${p.stock}</div></div><div><button class="qty" onclick="editProduct(${p.id})">تعديل</button> <button class="qty" onclick="deleteProduct(${p.id})">حذف</button></div></div>`
+ ).join('')||'<p class="empty">لا توجد منتجات في قاعدة البيانات بعد.</p>';
+ document.getElementById('adminOrders').innerHTML=(os||[]).map(o=>
+  `<div class="cart-row"><div><b>طلب #${o.id} — ${escapeHtml(o.customer_name)}</b><div class="hint">${escapeHtml(o.phone)} · ${Number(o.total_sdg).toLocaleString('en-US')} SDG · ${escapeHtml(o.status)}</div></div><button class="qty" onclick="advanceOrder(${o.id},'${o.status}')">تحديث الحالة</button></div>`
+ ).join('')||'<p class="empty">لا توجد طلبات بعد.</p>';
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('addProductBtn').onclick=async()=>{
+ const name=prompt('اسم المنتج بالعربية:'); if(!name)return;
+ const en=prompt('اسم المنتج بالإنجليزية (اختياري):')||name;
+ const category=prompt('القسم: clothes / shoes / balls / fitness / accessories','accessories')||'accessories';
+ const price=Number(prompt('السعر بالجنيه السوداني:','0')); if(!Number.isInteger(price)||price<0){adminMsg('السعر غير صحيح.');return;}
+ const stock=Number(prompt('الكمية المتوفرة:','0')); if(!Number.isInteger(stock)||stock<0){adminMsg('المخزون غير صحيح.');return;}
+ const {error}=await db.from('products').insert({name_ar:name,name_en:en,category,price_sdg:price,stock});
+ if(error)adminMsg('تعذر إضافة المنتج: '+error.message);else{adminMsg('تمت إضافة المنتج.');await refreshAdmin();await loadStoreProducts();}
+};
+window.editProduct=async(id)=>{
+ const {data:p,error}=await db.from('products').select('*').eq('id',id).single(); if(error){adminMsg(error.message);return;}
+ const name=prompt('اسم المنتج:',p.name_ar); if(name===null)return;
+ const price=Number(prompt('السعر:',String(p.price_sdg))); if(!Number.isInteger(price)||price<0){adminMsg('السعر غير صحيح.');return;}
+ const stock=Number(prompt('المخزون:',String(p.stock))); if(!Number.isInteger(stock)||stock<0){adminMsg('المخزون غير صحيح.');return;}
+ const {error:e}=await db.from('products').update({name_ar:name,price_sdg:price,stock}).eq('id',id);
+ if(e)adminMsg(e.message);else{adminMsg('تم تعديل المنتج.');await refreshAdmin();await loadStoreProducts();}
+};
+window.deleteProduct=async(id)=>{
+ if(!confirm('هل تريد حذف المنتج؟'))return;
+ const {error}=await db.from('products').delete().eq('id',id);
+ if(error)adminMsg(error.message);else{adminMsg('تم حذف المنتج.');await refreshAdmin();await loadStoreProducts();}
+};
+window.advanceOrder=async(id,status)=>{
+ const states=['new','processing','shipped','delivered','cancelled'];
+ const next=states[(states.indexOf(status)+1)%states.length];
+ const {error}=await db.from('orders').update({status:next}).eq('id',id);
+ if(error)adminMsg(error.message);else{adminMsg('تم تحديث حالة الطلب إلى '+next);await refreshAdmin();}
+};
+
+document.getElementById('checkout').onclick=async()=>{
+ let entries=Object.entries(cart);
+ if(!entries.length)return;
+ let lines=entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `${t(p.name,p.en)} x${q} — ${money(p.price*q)}`});
+ let total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
+ let customer=prompt(t('اكتب اسمك:','Your name:')); if(!customer)return;
+ let phone=prompt(t('رقم هاتفك:','Phone number:')); if(!phone)return;
+ let address=prompt(t('عنوان التوصيل داخل أم درمان:','Delivery address in Omdurman:')); if(!address)return;
+ const {data:{user}}=await db.auth.getUser();
+ const order={customer_user_id:user?.id||null,customer_name:customer,phone,address,
+  items:entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return {product_id:id,name:t(p.name,p.en),quantity:q,unit_price:p.price};}),
+  total_sdg:total,status:'new'};
+ const {error}=await db.from('orders').insert(order);
+ if(error){alert(t('تعذر حفظ الطلب في قاعدة البيانات: ','Could not save order: ')+error.message);return;}
+ let msg=`طلب جديد من ESCO SPORT%0A${lines.join('%0A')}%0A${t('الإجمالي','Total')}: ${money(total)}%0Aالاسم: ${customer}%0Aالهاتف: ${phone}%0Aالعنوان: ${address}`;
+ window.open(`https://wa.me/${numbers[0]}?text=${encodeURIComponent(decodeURIComponent(msg))}`,'_blank');
+ cart={};updateCart();closeCart();
+};
+loadStoreProducts();
+
+</script></body></html>
