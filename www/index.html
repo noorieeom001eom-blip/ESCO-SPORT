@@ -130,7 +130,13 @@ async function refreshAdmin(){
   `<div class="cart-row"><div><b>${escapeHtml(p.name_ar)}</b><div class="hint">${Number(p.price_sdg).toLocaleString('en-US')} SDG · المخزون ${p.stock}</div></div><div><button class="qty" onclick="editProduct(${p.id})">تعديل</button> <button class="qty" onclick="deleteProduct(${p.id})">حذف</button></div></div>`
  ).join('')||'<p class="empty">لا توجد منتجات في قاعدة البيانات بعد.</p>';
  document.getElementById('adminOrders').innerHTML=(os||[]).map(o=>
-  `<div class="cart-row"><div><b>طلب #${o.id} — ${escapeHtml(o.customer_name)}</b><div class="hint">${escapeHtml(o.phone)} · ${Number(o.total_sdg).toLocaleString('en-US')} SDG · ${escapeHtml(o.status)}</div></div><button class="qty" onclick="advanceOrder(${o.id},'${o.status}')">تحديث الحالة</button></div>`
+  `<div class="cart-row"><div><b>طلب #${o.id} — ${escapeHtml(o.customer_name)}</b><div class="hint">${escapeHtml(o.phone)} · ${Number(o.total_sdg).toLocaleString('en-US')} SDG · ${escapeHtml(o.status)}</div></div><<select class="qty" onchange="updateOrderStatus(${o.id},this.value)">
+  <option value="">تحديث الحالة</option>
+  <option value="confirmed">Confirmed</option>
+  <option value="shipped">Shipped</option>
+  <option value="delivered">Delivered</option>
+  <option value="canceled">Canceled</option>
+</select></div>`
  ).join('')||'<p class="empty">لا توجد طلبات بعد.</p>';
 }
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
