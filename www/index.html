@@ -62,7 +62,21 @@ document.getElementById('openCart').onclick=openCart;document.getElementById('cl
 document.getElementById('checkout').onclick=()=>{let lines=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>x.id==id);return `${t(p.name,p.en)} x${q} — ${money(p.price*q)}`});let total=Object.entries(cart).reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);let msg=`طلب جديد من ESCO SPORT%0A${lines.join('%0A')}%0A${t('الإجمالي','Total')}: ${money(total)}%0A${t('منطقة التوصيل: أم درمان','Delivery area: Omdurman')}%0A${t('الاسم والعنوان:','Name and address:')}`;window.open(`https://wa.me/${numbers[0]}?text=${encodeURIComponent(decodeURIComponent(msg))}`,'_blank')};
 document.getElementById('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.getElementById('lang').textContent=lang==='ar'?'English':'العربية';document.getElementById('heroTitle').textContent=t('كل احتياجاتك الرياضية في مكان واحد','Your sports essentials in one place');document.getElementById('heroText').textContent=t('ملابس، أحذية ومعدات رياضية — التوصيل داخل أم درمان.','Sportswear, shoes and gear — delivery in Omdurman.');document.getElementById('shopNow').textContent=t('تسوق الآن','Shop now');document.getElementById('catTitle').textContent=t('الأقسام','Categories');document.getElementById('deliveryHint').textContent=t('التوصيل: أم درمان فقط حالياً','Delivery: Omdurman only for now');document.getElementById('productsTitle').textContent=t('منتجات مميزة','Featured products');document.getElementById('demoHint').textContent=t('منتجات وأسعار تجريبية','Demo products and prices');document.getElementById('cartTitle').textContent=t('سلة المشتريات','Shopping cart');document.getElementById('checkout').textContent=t('إتمام الطلب عبر واتساب','Order via WhatsApp');document.getElementById('notice').textContent=t('هذه نسخة تجريبية. الأسعار والمنتجات للعرض فقط. رسوم التوصيل تُحدد حسب المنطقة عند تأكيد الطلب. زر واتساب يفتح الرقم الأول؛ إرسال الطلب تلقائياً إلى الأرقام الثلاثة يحتاج ربط WhatsApp Business Platform.','Demo version: products and prices are placeholders. Delivery fees depend on the area. WhatsApp opens the first number; automatic delivery to all three numbers requires WhatsApp Business Platform integration.');document.getElementById('footerText').innerHTML=t('ESCO SPORT — متجر رياضي في السودان<br>الطلبات عبر واتساب • التوصيل داخل أم درمان','ESCO SPORT — Sports store in Sudan<br>Orders via WhatsApp • Delivery in Omdurman');renderCats();renderProducts();updateCart()};
 renderCats();renderProducts();updateCart();
+window.updateOrderStatus=async(id,status)=>{
+  if(!status)return;
 
+  const {error}=await db
+    .from('orders')
+    .update({status:status})
+    .eq('id',id);
+
+  if(error){
+    adminMsg('تعذر تحديث الحالة: '+error.message);
+  }else{
+    adminMsg('تم تحديث حالة الطلب بنجاح.');
+    await refreshAdmin();
+  }
+};
 // Supabase connection: publishable key is designed for browser use; database access is protected by RLS.
 const SUPABASE_URL = 'https://xpfoaviandottrapoysx.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_YU4jl14mHmvoTVKTQBZivg__0G-WM9F';
