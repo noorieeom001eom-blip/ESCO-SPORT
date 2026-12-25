@@ -114,7 +114,7 @@ async function loadStoreProducts(){
  if(data && data.length){
   products.splice(0,products.length,...data.map(p=>({
    id:p.id, cat:p.category||'accessories', emoji:'🛍️',
-   name:p.name_ar, en:p.name_en||p.name_ar, price:p.price_sdg,
+   name:p.name_ar, en:p.name_en||p.name_ar, price:p.price_sdg,stock:Number(p.stock)||0,
    old:p.old_price_sdg||null, offer:!!p.old_price_sdg
   })));
   renderProducts();
