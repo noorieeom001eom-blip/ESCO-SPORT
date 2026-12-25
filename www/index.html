@@ -56,7 +56,26 @@ function setCat(c){active=c;renderCats();renderProducts()}
 function renderProducts(){let list=products.filter(p=>active==='all'||p.cat===active);document.getElementById('productGrid').innerHTML=list.map(p=>`<article class="card"><div class="photo">${p.emoji}</div><div class="info">${p.offer?`<span class="badge">${t('عرض خاص','SPECIAL OFFER')}</span>`:''}<h3>${t(p.name,p.en)}</h3><div class="price">${money(p.price)} ${p.old?`<span class="old">${money(p.old)}</span>`:''}</div><button class="add" onclick="add(${p.id})">${t('أضف إلى السلة','Add to cart')}</button></div></article>`).join('')}
 function add(id){cart[id]=(cart[id]||0)+1;updateCart()}
 function updateCart(){let count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').textContent=count;let entries=Object.entries(cart);document.getElementById('cartItems').innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cart-row"><div><b>${t(p.name,p.en)}</b><div class="hint">${money(p.price)}</div></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button> ${q} <button onclick="changeQty(${id},1)">+</button></div></div>`}).join(''):`<div class="empty">${t('السلة فارغة حالياً','Your cart is empty')}</div>`;let total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);document.getElementById('cartTotal').innerHTML=entries.length?`<h3>${t('الإجمالي:','Total:')} ${money(total)}</h3>`:'';document.getElementById('checkout').style.display=entries.length?'block':'none'}
-function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart()}
+function changeQty(id,d){
+  let p=products.find(x=>x.id==id);
+  if(!p)return;
+
+  let next=(cart[id]||0)+d;
+  let stock=Number(p.stock)||0;
+
+  if(next>stock){
+    alert('الكمية المطلوبة أكبر من المخزون المتاح.');
+    return;
+  }
+
+  if(next<=0){
+    delete cart[id];
+  }else{
+    cart[id]=next;
+  }
+
+  updateCart();
+}
 function openCart(){document.getElementById('overlay').classList.add('show')}function closeCart(){document.getElementById('overlay').classList.remove('show')}
 document.getElementById('openCart').onclick=openCart;document.getElementById('closeCart').onclick=closeCart;document.getElementById('overlay').onclick=e=>{if(e.target.id==='overlay')closeCart()};
 document.getElementById('checkout').onclick=()=>{let lines=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>x.id==id);return `${t(p.name,p.en)} x${q} — ${money(p.price*q)}`});let total=Object.entries(cart).reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);let msg=`طلب جديد من ESCO SPORT%0A${lines.join('%0A')}%0A${t('الإجمالي','Total')}: ${money(total)}%0A${t('منطقة التوصيل: أم درمان','Delivery area: Omdurman')}%0A${t('الاسم والعنوان:','Name and address:')}`;window.open(`https://wa.me/${numbers[0]}?text=${encodeURIComponent(decodeURIComponent(msg))}`,'_blank')};
