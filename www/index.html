@@ -77,20 +77,7 @@ async function add(id){
   cart[id]=current+1;
   updateCart();
 }
-  const product=products.find(p=>p.id===id);
-  if(!product)return;
-
-  const stock=Number(product.stock)||0;
-  const current=cart[id]||0;
-
-  if(current>=stock){
-    alert("عذراً، الكمية المطلوبة أكبر من المخزون المتوفر");
-    return;
-  }
-
-  cart[id]=current+1;
-  updateCart();
-}
+  
 function updateCart(){let count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').textContent=count;let entries=Object.entries(cart);document.getElementById('cartItems').innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cart-row"><div><b>${t(p.name,p.en)}</b><div class="hint">${money(p.price)}</div></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button> ${q} <button onclick="changeQty(${id},1)">+</button></div></div>`}).join(''):`<div class="empty">${t('السلة فارغة حالياً','Your cart is empty')}</div>`;let total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);document.getElementById('cartTotal').innerHTML=entries.length?`<h3>${t('الإجمالي:','Total:')} ${money(total)}</h3>`:'';document.getElementById('checkout').style.display=entries.length?'block':'none'}
 function changeQty(id,d){
   let p=products.find(x=>x.id==id);
