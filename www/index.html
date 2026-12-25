@@ -233,24 +233,101 @@ window.advanceOrder=async(id,status)=>{
  if(error)adminMsg(error.message);else{adminMsg('تم تحديث حالة الطلب إلى '+next);await refreshAdmin();}
 };
 
+
 document.getElementById('checkout').onclick=async()=>{
- let entries=Object.entries(cart);
- if(!entries.length)return;
- let lines=entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `${t(p.name,p.en)} x${q} — ${money(p.price*q)}`});
- let total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
- let customer=prompt(t('اكتب اسمك:','Your name:')); if(!customer)return;
- let phone=prompt(t('رقم هاتفك:','Phone number:')); if(!phone)return;
- let address=prompt(t('عنوان التوصيل داخل أم درمان:','Delivery address in Omdurman:')); if(!address)return;
- const {data:{user}}=await db.auth.getUser();
- const order={customer_user_id:user?.id||null,customer_name:customer,phone,address,
-  items:entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return {product_id:id,name:t(p.name,p.en),quantity:q,unit_price:p.price};}),
-  total_sdg:total,status:'new'};
- const {error}=await db.from('orders').insert(order);
- if(error){alert(t('تعذر حفظ الطلب في قاعدة البيانات: ','Could not save order: ')+error.message);return;}
- let msg=`طلب جديد من ESCO SPORT%0A${lines.join('%0A')}%0A${t('الإجمالي','Total')}: ${money(total)}%0Aالاسم: ${customer}%0Aالهاتف: ${phone}%0Aالعنوان: ${address}`;
- window.open(`https://wa.me/${numbers[0]}?text=${encodeURIComponent(decodeURIComponent(msg))}`,'_blank');
- cart={};updateCart();closeCart();
+  let entries=Object.entries(cart);
+  if(!entries.length)return;
+
+  let customer=prompt(t('اكتب اسمك:','Your name:'));
+  if(!customer)return;
+
+  let phone=prompt(t('رقم هاتفك:','Your phone:'));
+  if(!phone)return;
+
+  let address=prompt(t('عنوان التوصيل داخل أم درمان:','Delivery address in Omdurman:'));
+  if(!address)return;
+
+  let orderItems=entries.map(([id,q])=>({
+    product_id:id,
+    quantity:q
+  }));
+
+  while(true){
+    const {data,error}=await db.rpc('place_order_with_inventory',{
+      p_customer_name:customer,
+      p_phone:phone,
+      p_address:address,
+      p_items:orderItems
+    });
+
+    if(error){
+      alert('تعذر إرسال الطلب: '+error.message);
+      return;
+    }
+
+    if(data.status==='success'){
+      let finalLines=orderItems.map(item=>{
+        let p=products.find(x=>String(x.id)===String(item.product_id));
+        return `${t(p.name,p.en)} x${item.quantity} — ${money(p.price*item.quantity)}`;
+      });
+
+      let msg=`طلب جديد من ESCO SPORT%0A${finalLines.join('%0A')}%0Aالإجمالي: ${money(data.total_sdg)}%0Aالاسم: ${customer}%0Aالهاتف: ${phone}%0Aالعنوان: ${address}`;
+
+      window.open(
+        `https://wa.me/${numbers[0]}?text=${encodeURIComponent(msg)}`,
+        '_blank'
+      );
+
+      cart={};
+      updateCart();
+      closeCart();
+      await loadStoreProducts();
+      return;
+    }
+
+    if(data.status==='insufficient'){
+      let item=orderItems.find(
+        x=>String(x.product_id)===String(data.product_id)
+      );
+
+      if(!item)return;
+
+      let available=Number(data.available);
+
+      let accept=confirm(
+        `الكمية المطلوبة: ${item.quantity}\n`+
+        `الكمية المتوفرة: ${available}\n\n`+
+        `هل ترغب في تعديل طلبك إلى ${available} قطعة؟`
+      );
+
+      if(!accept)return;
+
+      if(available===0){
+        orderItems=orderItems.filter(
+          x=>String(x.product_id)!==String(data.product_id)
+        );
+      }else{
+        item.quantity=available;
+      }
+
+      if(!orderItems.length){
+        alert('لا توجد منتجات متوفرة في الطلب.');
+        return;
+      }
+
+      continue;
+    }
+
+    if(data.status==='unavailable'){
+      alert('أحد المنتجات لم يعد متاحاً.');
+      return;
+    }
+
+    alert('تعذر إتمام الطلب.');
+    return;
+  }
 };
+
 loadStoreProducts();
 
 </script></body></html>if(window.location.hash.includes('type=recovery')){
