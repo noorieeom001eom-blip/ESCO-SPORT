@@ -54,7 +54,29 @@ const t=(ar,en)=>lang==='ar'?ar:en;const money=n=>n.toLocaleString('en-US')+' SD
 function renderCats(){document.getElementById('categories').innerHTML=cats.map(c=>`<button class="cat ${active===c[0]?'active':''}" onclick="setCat('${c[0]}')">${t(c[1],c[2])}</button>`).join('')}
 function setCat(c){active=c;renderCats();renderProducts()}
 function renderProducts(){let list=products.filter(p=>active==='all'||p.cat===active);document.getElementById('productGrid').innerHTML=list.map(p=>`<article class="card"><div class="photo">${p.emoji}</div><div class="info">${p.offer?`<span class="badge">${t('عرض خاص','SPECIAL OFFER')}</span>`:''}<h3>${t(p.name,p.en)}</h3><div class="price">${money(p.price)} ${p.old?`<span class="old">${money(p.old)}</span>`:''}</div><button class="add" onclick="add(${p.id})">${t('أضف إلى السلة','Add to cart')}</button></div></article>`).join('')}
-function add(id){
+async function add(id){
+  const {data,error}=await db
+    .from('products')
+    .select('stock,is_active')
+    .eq('id',id)
+    .single();
+
+  if(error || !data){
+    alert('تعذر التحقق من المخزون.');
+    return;
+  }
+
+  const stock=Number(data.stock)||0;
+  const current=cart[id]||0;
+
+  if(!data.is_active || current>=stock){
+    alert('عذراً، هذا المنتج غير متوفر حالياً.');
+    return;
+  }
+
+  cart[id]=current+1;
+  updateCart();
+}
   const product=products.find(p=>p.id===id);
   if(!product)return;
 
